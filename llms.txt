@@ -1,0 +1,11 @@
+# Resume Builder
+
+> A free, browser-based resume builder. Fill in a form, pick one of six templates, see a live preview and download a print-ready A4 PDF. All data stays on the user's device (localStorage); nothing is uploaded to a server.
+
+## Main page
+- [Resume Builder](/): Form sections (personal details, photo, education, experience, projects, skills, certifications, languages), a template gallery with six designs (Modern Creative, Executive Classic, Creative Gradient, Dark Professional, Elegant Light, Minimal Professional), live preview, save/load resumes, PDF download.
+
+## Notes for agents
+- The page is a single-page app; every form control has an accessible label.
+- Use the template dropdown (labelled "Choose resume template") or the "Use This Template" buttons to switch designs.
+- The "Download PDF" button generates the PDF locally in the browser.

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Resume Builder — Create Your Professional CV</title>
+<meta name="description" content="Create your CV with six resume templates, a live preview, and PDF download." />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin />
+<style>
+/* Self-hosted latin variable fonts (no Google Fonts request, no render blocking) */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/inter-latin.woff2") format("woff2");unicode-range:U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2013-2014,U+2018-201E,U+2022,U+2026,U+20AC,U+20B9,U+2122,U+2190-2193,U+2212,U+00B7}
+@font-face{font-family:"Sora";font-style:normal;font-weight:100 800;font-display:swap;src:url("fonts/sora-latin.woff2") format("woff2");unicode-range:U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2013-2014,U+2018-201E,U+2022,U+2026,U+20AC,U+20B9,U+2122,U+2190-2193,U+2212,U+00B7}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url("fonts/source-serif-4-latin.woff2") format("woff2");unicode-range:U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2013-2014,U+2018-201E,U+2022,U+2026,U+20AC,U+20B9,U+2122,U+2190-2193,U+2212,U+00B7}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:300 700;font-display:swap;src:url("fonts/space-grotesk-latin.woff2") format("woff2");unicode-range:U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2013-2014,U+2018-201E,U+2022,U+2026,U+20AC,U+20B9,U+2122,U+2190-2193,U+2212,U+00B7}
+
+/* Metric-matched fallbacks: keep text wrapping identical while web fonts load (prevents layout shift) */
+@font-face{font-family:"Inter Fallback";src:local("Arial"),local("Liberation Sans"),local("Helvetica");size-adjust:107.5%;ascent-override:90.1%;descent-override:22.4%;line-gap-override:0%}
+@font-face{font-family:"Sora Fallback";src:local("Arial"),local("Liberation Sans"),local("Helvetica");size-adjust:115.1%;ascent-override:84.3%;descent-override:25.2%;line-gap-override:0%}
+@font-face{font-family:"Space Grotesk Fallback";src:local("Arial"),local("Liberation Sans"),local("Helvetica");size-adjust:111.6%;ascent-override:88.2%;descent-override:26.2%;line-gap-override:0%}
+@font-face{font-family:"Source Serif 4 Fallback";src:local("Times New Roman"),local("Liberation Serif"),local("Times");size-adjust:119.9%;ascent-override:86.4%;descent-override:28%;line-gap-override:0%}
+</style>
+<!--INLINE_CSS-->
+<script defer src="assets/app.min.js"></script>
+</head>
+<body>
+
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="40" height="40" viewBox="0 0 48 48">
+          <circle cx="24" cy="24" r="24" fill="#F3E6D0"/>
+          <circle cx="7" cy="10" r="2.1" fill="#F5C84C"/>
+          <circle cx="41" cy="9" r="1.5" fill="#C5813B"/>
+          <circle cx="7" cy="38" r="1.7" fill="#F5C84C" opacity=".7"/>
+          <rect x="14" y="9" width="21" height="28" rx="3" fill="#fff" stroke="#2B3A4A" stroke-width="1.4"/>
+          <path d="M28 9l7 8h-5a2 2 0 0 1-2-2V9z" fill="#942531"/>
+          <circle cx="21" cy="18" r="4" fill="#FCEAEA" stroke="#E05252" stroke-width="1.2"/>
+          <circle cx="21" cy="16.6" r="1.3" fill="#E05252"/>
+          <path d="M17.7 21c.6-1.6 2-2.3 3.3-2.3s2.7.7 3.3 2.3" fill="none" stroke="#E05252" stroke-width="1.1" stroke-linecap="round"/>
+          <line x1="17" y1="26" x2="32" y2="26" stroke="#B9C2CC" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="17" y1="29.5" x2="32" y2="29.5" stroke="#B9C2CC" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="17" y1="33" x2="27" y2="33" stroke="#B9C2CC" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong><span class="brand-accent">Resume</span> Builder</strong>
+      </span>
+    </a>
+
+    <nav class="main-nav" id="primaryNav" aria-label="Primary">
+      <a href="#top">Home</a>
+      <a href="#templates">Templates</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="btn btn-secondary" id="myResumesBtn" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c1.2-4 4.2-6 7-6s5.8 2 7 6"/></svg>
+        My Resumes
+      </button>
+      <button class="icon-btn" id="navMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav" type="button">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow-pill">ONLINE RESUME BUILDER</span>
+      <h1>Create your professional resume<br class="hero-break" /> in minutes</h1>
+      <p class="hero-sub">Your experience. Your next opportunity.</p>
+      <button class="btn btn-primary hero-build-btn" id="buildMyResumeBtn" type="button">Build My Own Resume <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14m-5-5 5 5 5-5"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BUILDER ================= -->
+<section class="builder" id="builder">
+  <div class="builder-inner">
+
+    <!-- ---------- FORM (LEFT) ---------- -->
+    <div class="form-col">
+
+      <!-- Personal information -->
+      <div class="card section-card open" data-section="personal">
+        <button class="section-head" type="button" data-toggle="personal">
+          <span class="section-num c-personal">1</span>
+          <span class="section-title">
+            <strong>Personal Information</strong>
+            <small>Basic details about you</small>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+
+        <div class="section-body" id="body-personal">
+          <div class="field-grid">
+            <label class="field">
+              <span>Full Name <em>*</em></span>
+              <input type="text" id="p-fullName" placeholder="e.g. Arijit Modak" autocomplete="name" />
+            </label>
+            <label class="field">
+              <span>Professional Title</span>
+              <input type="text" id="p-title" placeholder="e.g. Full Stack Web Developer" />
+            </label>
+            <label class="field">
+              <span>Email Address <em>*</em></span>
+              <input type="email" id="p-email" placeholder="e.g. you@example.com" autocomplete="email" />
+            </label>
+            <label class="field">
+              <span>Phone Number</span>
+              <input type="tel" id="p-phone" placeholder="e.g. +91 98765 43210" autocomplete="tel" />
+            </label>
+            <label class="field">
+              <span>GitHub Username</span>
+              <input type="text" id="p-github" placeholder="e.g. yourgithub" />
+            </label>
+            <label class="field">
+              <span>LinkedIn Profile URL</span>
+              <input type="text" id="p-linkedin" placeholder="e.g. linkedin.com/in/yourname" />
+            </label>
+            <label class="field">
+              <span>Location</span>
+              <input type="text" id="p-location" placeholder="e.g. Kolkata, India" />
+            </label>
+          </div>
+
+          <div class="about-row">
+            <label class="field about-field">
+              <span>About Me / Professional Summary <em>*</em></span>
+              <textarea id="p-about" maxlength="500" rows="4" placeholder="Write a short introduction about yourself..."></textarea>
+              <small class="char-count"><span id="aboutCount">0</span>/500</small>
+            </label>
+          </div>
+
+          <div class="photo-row">
+            <div class="photo-upload">
+              <span class="field-label">Photo</span>
+              <div class="photo-box">
+                <div class="photo-preview" id="photoPreview">
+                  <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#94a3c4" stroke-width="1.6"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c1.2-4.3 4.3-6.4 7-6.4s5.8 2.1 7 6.4"/></svg>
+                </div>
+                <div class="photo-controls">
+                  <p>Recommended: square image, 300×300px</p>
+                  <div class="photo-buttons">
+                    <label class="btn btn-secondary btn-sm" for="photoInput">
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.6-3h4.8L16 7"/><circle cx="12" cy="13.5" r="3.3"/></svg>
+                      Choose Photo
+                    </label>
+                    <button class="btn btn-ghost btn-sm" id="removePhotoBtn" type="button" hidden>Remove</button>
+                    <input type="file" id="photoInput" accept="image/*" hidden />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skills -->
+      <div class="card section-card" data-section="skills">
+        <button class="section-head" type="button" data-toggle="skills">
+          <span class="section-num c-skills"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l-3 3 3 3M16 9l3 3-3 3M13 6l-2 12"/></svg></span>
+          <span class="section-title"><strong>Skills</strong><small>Add your technical and soft skills</small></span>
+          <span class="section-add" data-add="skills">+ Add</span>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="section-body" id="body-skills">
+          <div class="chip-list" id="skillsList"></div>
+          <button class="btn btn-dashed" type="button" data-add="skills">+ Add Skill</button>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div class="card section-card" data-section="education">
+        <button class="section-head" type="button" data-toggle="education">
+          <span class="section-num c-education"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
+          <span class="section-title"><strong>Education</strong><small>Add your educational background</small></span>
+          <span class="section-add" data-add="education">+ Add</span>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="section-body" id="body-education">
+          <div class="item-list" id="educationList"></div>
+          <button class="btn btn-dashed" type="button" data-add="education">+ Add Education</button>
+        </div>
+      </div>
+
+      <!-- Languages -->
+      <div class="card section-card" data-section="languages">
+        <button class="section-head" type="button" data-toggle="languages">
+          <span class="section-num c-languages"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+          <span class="section-title"><strong>Languages</strong><small>Add the languages you know</small></span>
+          <span class="section-add" data-add="languages">+ Add</span>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="section-body" id="body-languages">
+          <div class="item-list" id="languagesList"></div>
+          <button class="btn btn-dashed" type="button" data-add="languages">+ Add Language</button>
+        </div>
+      </div>
+
+      <!-- Projects -->
+      <div class="card section-card" data-section="projects">
+        <button class="section-head" type="button" data-toggle="projects">
+          <span class="section-num c-projects"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span>
+          <span class="section-title"><strong>Projects</strong><small>Add your projects and their descriptions</small></span>
+          <span class="section-add" data-add="projects">+ Add</span>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="section-body" id="body-projects">
+          <div class="item-list" id="projectsList"></div>
+          <button class="btn btn-dashed" type="button" data-add="projects">+ Add Project</button>
+        </div>
+      </div>
+
+      <!-- Work Experience -->
+      <div class="card section-card" data-section="experience">
+        <button class="section-head" type="button" data-toggle="experience">
+          <span class="section-num c-experience"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="8" width="20" height="12" rx="2"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 13h20"/></svg></span>
+          <span class="section-title"><strong>Work Experience</strong><small>Add your internships or work experience</small></span>
+          <span class="section-add" data-add="experience">+ Add</span>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="section-body" id="body-experience">
+          <div class="item-list" id="experienceList"></div>
+          <button class="btn btn-dashed" type="button" data-add="experience">+ Add Experience</button>
+        </div>
+      </div>
+
+      <!-- Certifications -->
+      <div class="card section-card" data-section="certifications">
+        <button class="section-head" type="button" data-toggle="certifications">
+          <span class="section-num c-certifications"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="5.5"/><path d="M9 13.5L7 21l5-2.5 5 2.5-2-7.5"/></svg></span>
+          <span class="section-title"><strong>Certifications</strong><small>Add your certificates and achievements</small></span>
+          <span class="section-add" data-add="certifications">+ Add</span>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="section-body" id="body-certifications">
+          <div class="item-list" id="certificationsList"></div>
+          <button class="btn btn-dashed" type="button" data-add="certifications">+ Add Certification</button>
+        </div>
+      </div>
+
+      <div class="cta-strip">
+        <div class="cta-strip-icon">✨</div>
+        <div class="cta-strip-text">
+          <strong>Ready to see your resume?</strong>
+          <span>Fill in the sections and choose a template to generate your professional resume.</span>
+        </div>
+        <button class="btn btn-primary btn-sm" id="scrollToTemplates" type="button">Choose template →</button>
+      </div>
+    </div>
+
+    <!-- ---------- LIVE PREVIEW (RIGHT) ---------- -->
+    <div class="preview-col">
+      <div class="preview-sticky">
+        <div class="card preview-card">
+          <div class="preview-head">
+            <span class="preview-title">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              Live Preview
+            </span>
+            <select id="templateSwitcher" class="template-switcher" aria-label="Choose resume template">
+              <option value="2">Template 1 · Modern Creative</option>
+              <option value="3">Template 2 · Executive</option>
+              <option value="4">Template 3 · Gradient</option>
+              <option value="5">Template 4 · Dark</option>
+              <option value="6">Template 5 · Elegant Light</option>
+              <option value="1">Template 6 · Minimal</option>
+            </select>
+          </div>
+
+          <div class="preview-viewport">
+            <div class="resume-scale-wrap" id="scaleWrap">
+              <div id="resumePreview" class="resume-page template-2"></div>
+            </div>
+          </div>
+
+          <div class="preview-actions">
+            <button class="btn btn-secondary" id="previewNewTabBtn" type="button">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 5h5v5M9 15l10-10M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg>
+              Preview in New Tab
+            </button>
+            <button class="btn btn-primary" id="downloadPdfBtn" type="button">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              Download Resume PDF
+            </button>
+          </div>
+          <button class="btn btn-ghost btn-block btn-sm" id="saveResumeBtn" type="button">Save Resume</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= TEMPLATE GALLERY ================= -->
+<section class="templates-section" id="templates">
+  <div class="templates-inner">
+    <div class="templates-head">
+      <div>
+        <h2>Choose your resume template</h2>
+        <p>Select a template that matches your style. You can change it anytime.</p>
+      </div>
+      <span class="pill-count">6 unique templates</span>
+    </div>
+
+    <div class="template-grid" id="templateGrid">
+      <!-- populated by JS: thumbnails mirror the actual template renderer -->
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <h2>Why Resume Builder</h2>
+    <div class="about-grid">
+      <div class="about-item">
+        <div class="about-icon">⚡</div>
+        <h3>Fast &amp; guided</h3>
+        <p>A clear, step-by-step flow takes you from a blank page to a finished resume without the guesswork.</p>
+      </div>
+      <div class="about-item">
+        <div class="about-icon">🎨</div>
+        <h3>6 distinct templates</h3>
+        <p>Minimal, creative, executive, gradient, dark and light styles — each with its own genuine layout, not a recolor.</p>
+      </div>
+      <div class="about-item">
+        <div class="about-icon">🔒</div>
+        <h3>Private by default</h3>
+        <p>Everything is saved to your own browser. Nothing you type ever leaves your device.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER / CONTACT ================= -->
+<!-- ================= CREDIT BAR ================= -->
+<div class="credit-bar" id="contact">
+  <h2 class="credit-brand">RESUME STUDIO</h2>
+  <p class="credit-tagline">Build Your Future • One Resume at a Time</p>
+  <p class="credit-line">Designed &amp; Developed by - <span class="credit-name">Arijit Modak</span></p>
+  <p class="credit-sub">BCA Student • MAKAUT UNIVERSITY</p>
+  <div class="credit-links">
+    <a href="https://arijit-folio.netlify.app" target="_blank" rel="noopener">Portfolio</a>
+    <span aria-hidden="true">|</span>
+    <a href="mailto:arijitmodak19age@gmail.com">Email</a>
+    <span aria-hidden="true">|</span>
+    <a href="https://www.linkedin.com/in/arijit-modak--web26" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</div>
+
+<!-- ================= MY RESUMES DRAWER ================= -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="myResumesDrawer" aria-hidden="true">
+  <div class="drawer-head">
+    <h3>My Resumes</h3>
+    <button class="icon-btn" id="closeDrawerBtn" aria-label="Close" type="button">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <p class="drawer-hint">Resumes you save are stored locally on this device.</p>
+  <div class="drawer-list" id="savedResumesList"></div>
+  <button class="btn btn-secondary btn-block" id="newResumeBtn" type="button">+ Start New Resume</button>
+</aside>
+
+<!-- toast -->
+<div class="toast" id="toast"></div>
+
+
+
+</body>
+</html>

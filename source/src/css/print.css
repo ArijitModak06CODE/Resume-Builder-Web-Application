@@ -1,0 +1,25 @@
+/* Used when printing directly (Ctrl+P) and inside the "Preview in New Tab" page */
+@page{ size: A4; margin: 0; }
+
+body.print-mode{
+  margin:0; background:var(--resume-color-21);
+}
+body.print-mode > *:not(.print-only-resume){ display:none !important; }
+
+.print-only-resume{
+  width:210mm; min-height:297mm; margin:0 auto; box-shadow:none !important;
+}
+
+@media print{
+  html, body{ margin:0; padding:0; background:var(--resume-color-21); }
+  .site-header, .hero, .builder, .templates-section, .about-section, .site-footer,
+  .drawer, .drawer-overlay, .toast{
+    display:none !important;
+  }
+  #resumePreview{
+    box-shadow:none !important;
+    width:210mm !important;
+    min-height:297mm !important;
+    margin:0 !important;
+  }
+}
